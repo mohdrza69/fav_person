@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Her</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --text-hero: clamp(3.2rem, 0.8rem + 7vw, 7rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+
+      --color-bg: #0b0911;
+      --color-surface: rgba(255,255,255,0.05);
+      --color-surface-2: rgba(255,255,255,0.075);
+      --color-surface-offset: rgba(255,255,255,0.1);
+      --color-border: rgba(255,255,255,0.12);
+      --color-divider: rgba(255,255,255,0.08);
+      --color-text: #f8f5fb;
+      --color-text-muted: rgba(248,245,251,0.72);
+      --color-text-faint: rgba(248,245,251,0.45);
+      --color-primary: #e33d72;
+      --color-primary-hover: #c72f60;
+      --color-secondary: #9f67ff;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.9rem;
+      --radius-lg: 1.4rem;
+      --radius-xl: 2rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.16);
+      --shadow-md: 0 18px 50px rgba(227,61,114,0.18);
+      --shadow-lg: 0 30px 80px rgba(0,0,0,0.32);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content-default: 960px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(227,61,114,0.2), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(159,103,255,0.18), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(34,197,194,0.1), transparent 22%),
+        var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img, iframe, svg { display: block; max-width: 100%; }
+    button { font: inherit; border: none; cursor: pointer; }
+    section, footer { position: relative; z-index: 1; }
+
+    .bg-orbs, .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.34;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 28rem; height: 28rem; background: rgba(227,61,114,0.85); top: -8rem; left: -6rem; }
+    .orb2 { width: 24rem; height: 24rem; background: rgba(159,103,255,0.75); right: -6rem; top: 24%; animation-delay: -3s; }
+    .orb3 { width: 20rem; height: 20rem; background: rgba(56,189,248,0.45); left: 32%; bottom: 10%; animation-delay: -7s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0,0,0) scale(1); }
+      to { transform: translate3d(2rem,-2.5rem,0) scale(1.1); }
+    }
+
+    .particle { position: absolute; border-radius: 50%; animation: float-up linear forwards; }
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(0) scale(0.4); }
+      15% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-16rem) scale(1); }
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--content-default));
+      margin-inline: auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-8) 0;
+    }
+    .hero-inner {
+      width: min(100%, 54rem);
+      text-align: center;
+      padding: var(--space-10);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: 0.55rem 1rem; border-radius: var(--radius-full);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-8);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: var(--space-6);
+      background: linear-gradient(135deg, #fff 0%, #f9c6da 35%, #d8b4fe 70%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 36rem;
+      margin: 0 auto var(--space-8);
+      color: var(--color-text-muted);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-ghost {
+      min-height: 3rem;
+      padding: 0.95rem 1.5rem;
+      border-radius: var(--radius-full);
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), #c026d3);
+      color: white;
+      box-shadow: 0 0 2.5rem rgba(227,61,114,0.35);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--color-text);
+      backdrop-filter: blur(12px);
+    }
+    .btn-primary:hover, .btn-ghost:hover { transform: translateY(-2px); }
+
+    .scroll-hint {
+      margin-top: var(--space-8);
+      color: var(--color-text-faint);
+      font-size: var(--text-xs);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(0.5rem); } }
+
+    .playlist, .quote-section, .ending { padding-block: clamp(var(--space-16), 10vw, var(--space-24)); }
+    .section-label {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: var(--text-xs);
+      color: #f472b6;
+      margin-bottom: var(--space-3);
+    }
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-3);
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--color-text-faint);
+      margin-bottom: var(--space-12);
+    }
+
+    .song-list { display: grid; gap: var(--space-5); }
+    .song-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .song-card.active {
+      border-color: rgba(227,61,114,0.55);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr auto;
+      align-items: center;
+      cursor: pointer;
+    }
+    .card-cover-wrap {
+      width: 6.5rem; height: 6.5rem; overflow: hidden; position: relative;
+    }
+    .card-cover-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 58%, rgba(11,9,17,0.45));
+    }
+    .card-cover {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 400ms ease;
+    }
+    .song-card:hover .card-cover { transform: scale(1.06); }
+    .card-info { padding: var(--space-4) var(--space-5); }
+    .card-num {
+      color: #f472b6;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: var(--space-1);
+      font-weight: 700;
+    }
+    .card-title { font-size: var(--text-lg); font-weight: 700; margin-bottom: 0.15rem; }
+    .card-artist { color: var(--color-text-faint); font-size: var(--text-sm); margin-bottom: var(--space-2); }
+    .card-msg { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .card-toggle {
+      width: 3.25rem; height: 3.25rem; border-radius: 50%; margin-right: var(--space-5);
+      background: linear-gradient(135deg, var(--color-primary), #c026d3);
+      color: white; font-size: 1.1rem; box-shadow: 0 0 1.8rem rgba(227,61,114,0.3);
+      flex-shrink: 0;
+    }
+
+    .spotify-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 500ms cubic-bezier(0.4, 0, 0.2, 1);
+      border-top: 1px solid transparent;
+    }
+    .spotify-wrap.open {
+      max-height: 11rem;
+      border-top-color: var(--color-divider);
+    }
+    .spotify-wrap iframe { width: 100%; border: 0; }
+
+    .quote-box {
+      width: min(100%, 48rem);
+      margin: 0 auto;
+      padding: clamp(var(--space-8), 6vw, var(--space-16));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-box::before {
+      content: '“';
+      position: absolute;
+      top: -1.5rem;
+      left: 1rem;
+      font-family: var(--font-display);
+      font-size: 8rem;
+      line-height: 1;
+      color: rgba(227,61,114,0.14);
+    }
+    .quote-text {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: var(--xl, 1.8rem);
+      line-height: 1.5;
+      color: rgba(255,255,255,0.92);
+    }
+    .quote-author {
+      margin-top: var(--space-4);
+      color: var(--color-text-faint);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: var(--text-xs);
+    }
+
+    .ending {
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+    }
+    .ending-panel {
+      width: min(100%, 44rem);
+      text-align: center;
+      padding: clamp(var(--space-8), 6vw, var(--space-12));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,0.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop') center/cover;
+      background-blend-mode: overlay;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .ending-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 6, 12, 0.58);
+      z-index: 0;
+    }
+    .ending-content { position: relative; z-index: 1; }
+    .ending h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      line-height: 1.05;
+      margin-bottom: var(--space-4);
+    }
+    .ending p {
+      max-width: 30rem;
+      margin: 0 auto var(--space-8);
+      color: var(--color-text-muted);
+    }
+    .ending-player {
+      width: 100%;
+      max-width: 35rem;
+      margin: 0 auto var(--space-8);
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid rgba(227,61,114,0.28);
+      box-shadow: 0 0 2.5rem rgba(227,61,114,0.15);
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 20;
+      display: none; place-items: center;
+      background: rgba(0,0,0,0.86); backdrop-filter: blur(12px);
+      padding: var(--space-4);
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: min(100%, 28rem);
+      padding: var(--space-10);
+      text-align: center;
+      border-radius: var(--radius-xl);
+      background: #120f19;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow-lg);
+      animation: pop-in 350ms cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes pop-in {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-hearts { font-size: 2.5rem; margin-bottom: var(--space-4); animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .modal h3 { font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-3); }
+    .modal p { color: var(--color-text-muted); margin-bottom: var(--space-6); }
+    .modal-close {
+      padding: 0.85rem 1.3rem; border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--color-primary), #c026d3); color: white; font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: var(--space-8) var(--space-4);
+      color: rgba(255,255,255,0.34);
+      font-size: var(--text-sm);
+    }
+    footer span { color: #f472b6; }
+
+    @media (max-width: 720px) {
+      .hero-inner { padding: var(--space-8) var(--space-5); }
+      .card-top {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          'info toggle'
+          'cover cover';
+      }
+      .card-cover-wrap {
+        grid-area: cover;
+        width: 100%; height: 12rem;
+      }
+      .card-info { grid-area: info; }
+      .card-toggle { grid-area: toggle; margin-right: var(--space-4); align-self: center; }
+      .quote-box::before { font-size: 5rem; top: -0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">♥ A little something, just for you</div>
+        <h1>For Her</h1>
+        <p>A small digital universe made from music, memories, and the way you make life feel different.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('playlist').scrollIntoView({behavior:'smooth'})">♫ Enter The Experience</button>
+          <button class="btn-ghost" onclick="document.getElementById('die-smile-card').scrollIntoView({behavior:'smooth', block:'center'}); toggleSpotify(3);">▶ Play Die With A Smile</button>
+        </div>
+        <div class="scroll-hint">↓ scroll ↓</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="playlist" id="playlist">
+    <div class="container">
+      <p class="section-label">Handpicked for you</p>
+      <h2 class="section-title">Songs That Feel Like You</h2>
+      <p class="section-sub">Tap a song to play it right here.</p>
+
+      <div class="song-list">
+        <div class="song-card" id="card-0">
+          <div class="card-top" onclick="toggleSpotify(0)">
+            <div class="card-cover-wrap">
+              <img class="card-cover" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=500&auto=format&fit=crop" alt="Until I Found You cover image" width="500" height="500" loading="lazy" />
+            </div>
+            <div class="card-info">
+              <div class="card-num">Track 01</div>
+              <div class="card-title">Until I Found You</div>
+              <div class="card-artist">Stephen Sanchez</div>
+              <div class="card-msg">This song reminds me of your smile — the one you try to hide but can't.</div>
+            </div>
+            <button class="card-toggle" id="btn-0" aria-label="Play Until I Found You">▶</button>
+          </div>
+          <div class="spotify-wrap" id="spotify-0">
+            <iframe src="https://open.spotify.com/embed/track/5yS4kJ9yzkxLxhyYtWpjTo?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="song-card" id="card-1">
+          <div class="card-top" onclick="toggleSpotify(1)">
+            <div class="card-cover-wrap">
+              <img class="card-cover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=500&auto=format&fit=crop" alt="Perfect cover image" width="500" height="500" loading="lazy" />
+            </div>
+            <div class="card-info">
+              <div class="card-num">Track 02</div>
+              <div class="card-title">Perfect</div>
+              <div class="card-artist">Ed Sheeran</div>
+              <div class="card-msg">Because every moment with you feels like it couldn't be anything other than perfect.</div>
+            </div>
+            <button class="card-toggle" id="btn-1" aria-label="Play Perfect">▶</button>
+          </div>
+          <div class="spotify-wrap" id="spotify-1">
+            <iframe src="https://open.spotify.com/embed/track/0tgVpDi06FyKpA1z0VMD4v?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="song-card" id="card-2">
+          <div class="card-top" onclick="toggleSpotify(2)">
+            <div class="card-cover-wrap">
+              <img class="card-cover" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=500&auto=format&fit=crop" alt="golden hour cover image" width="500" height="500" loading="lazy" />
+            </div>
+            <div class="card-info">
+              <div class="card-num">Track 03</div>
+              <div class="card-title">golden hour</div>
+              <div class="card-artist">JVKE</div>
+              <div class="card-msg">You make ordinary moments feel cinematic. You're my golden hour, every hour.</div>
+            </div>
+            <button class="card-toggle" id="btn-2" aria-label="Play golden hour">▶</button>
+          </div>
+          <div class="spotify-wrap" id="spotify-2">
+            <iframe src="https://open.spotify.com/embed/track/34VhnIUNsHQFDyxhymwnZl?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="song-card" id="card-3">
+          <div class="card-top" id="die-smile-card" onclick="toggleSpotify(3)">
+            <div class="card-cover-wrap">
+              <img class="card-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=500&auto=format&fit=crop" alt="Die With A Smile cover image" width="500" height="500" loading="lazy" />
+            </div>
+            <div class="card-info">
+              <div class="card-num">Track 04</div>
+              <div class="card-title">Die With A Smile</div>
+              <div class="card-artist">Lady Gaga, Bruno Mars</div>
+              <div class="card-msg">The song that feels like everything I never knew how to say out loud.</div>
+            </div>
+            <button class="card-toggle" id="btn-3" aria-label="Play Die With A Smile">▶</button>
+          </div>
+          <div class="spotify-wrap" id="spotify-3">
+            <iframe src="https://open.spotify.com/embed/track/2plbrEY59IikOBgBGLjaoe?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-box">
+        <p class="quote-text">You turned ordinary days into my favorite memories.</p>
+        <p class="quote-author">— always & forever</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ending">
+    <div class="container">
+      <div class="ending-panel">
+        <div class="ending-content">
+          <h2>You Are My Favorite Song.</h2>
+          <p>Some people listen to music to escape reality. I listen to it because it reminds me of you.</p>
+
+          <div class="ending-player">
+            <iframe id="endingSpotify" src="https://open.spotify.com/embed/track/2plbrEY59IikOBgBGLjaoe?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+
+          <button class="btn-ghost" onclick="document.getElementById('surprise').classList.add('open')">✨ Final Surprise</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-bg" id="surprise" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <div class="modal-hearts">🌹💕🌹</div>
+      <h3>You're my everything.</h3>
+      <p>Every playlist, every song, every late-night drive — it's always been you. Thank you for existing in my universe.</p>
+      <button class="modal-close" onclick="document.getElementById('surprise').classList.remove('open')">Close with love ♥</button>
+    </div>
+  </div>
+
+  <footer>Made with HTML, CSS, JavaScript & <span>feelings</span>.</footer>
+
+  <script>
+    let openCard = null;
+
+    function toggleSpotify(index) {
+      const wrap = document.getElementById('spotify-' + index);
+      const card = document.getElementById('card-' + index);
+      const btn = document.getElementById('btn-' + index);
+
+      if (openCard === index) {
+        wrap.classList.remove('open');
+        card.classList.remove('active');
+        btn.textContent = '▶';
+        openCard = null;
+        return;
+      }
+
+      if (openCard !== null) {
+        document.getElementById('spotify-' + openCard).classList.remove('open');
+        document.getElementById('card-' + openCard).classList.remove('active');
+        document.getElementById('btn-' + openCard).textContent = '▶';
+      }
+
+      wrap.classList.add('open');
+      card.classList.add('active');
+      btn.textContent = '⏸';
+      openCard = index;
+      setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 140);
+    }
+
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      setInterval(() => {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.bottom = '0';
+        const dur = 5 + Math.random() * 5;
+        p.style.animationDuration = dur + 's';
+        const size = 2 + Math.random() * 4;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = Math.random() > 0.5 ? 'rgba(227,61,114,0.72)' : 'rgba(255,255,255,0.55)';
+        container.appendChild(p);
+        setTimeout(() => p.remove(), dur * 1000);
+      }, 320);
+    })();
+  </script>
+</body>
+</html>
